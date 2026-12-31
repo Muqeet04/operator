@@ -27,6 +27,8 @@ from ops._private import timeconv
         '2020-12-25T13:45:50+13:00junk',
         '2020-12-25T13:45:50+13:00:00',
         '2020-12-25T13:45:50+1300',
+        '2020-12-25T13:45:50+01:60',
+        '2020-12-25T13:45:50-00:99',
         '2020-12-25T13:45:50Z\n',
         '2020-12-25T13:45:50Z\njunk',
         '2020-12-25T13:45:50+13:00\njunk',
@@ -38,6 +40,10 @@ def test_parse_rfc3339_errors(input: str):
 
 
 def test_parse_rfc3339():
+    assert timeconv.parse_rfc3339('2020-12-25T13:45:50+01:59').utcoffset() == datetime.timedelta(
+        hours=1, minutes=59
+    )
+
     nzdt = datetime.timezone(datetime.timedelta(hours=13))
     utc = datetime.timezone.utc
 
