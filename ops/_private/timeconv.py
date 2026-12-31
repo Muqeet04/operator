@@ -24,7 +24,7 @@ import re
 _TIMESTAMP_RE = re.compile(r'(\d{4})-(\d{2})-(\d{2})[Tt ](\d{2}):(\d{2}):(\d{2})(\.\d+)?(.*)')
 
 # Matches [-+]HH:MM
-_TIMEOFFSET_RE = re.compile(r'([-+])(\d{2}):(\d{2})')
+_TIMEOFFSET_RE = re.compile(r'([-+])(\d{2}):([0-5][0-9])')
 
 # Matches n.n<unit> (allow U+00B5 micro symbol as well as U+03BC Greek letter mu)
 _DURATION_RE = re.compile(r'([0-9.]+)([a-zµμ]+)')
